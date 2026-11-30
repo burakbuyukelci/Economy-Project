@@ -1,0 +1,123 @@
+
+==============================================================================
+SENARYO: S4_fundamentals   |   analiz tarihi (as_of): 2026-09-10
+==============================================================================
+SORU:
+TUPRS'un 01.01.2024 – 10.09.2026 döneminde kamuya açıklanan tüm çeyreklik bilançolarında FAVÖK marjı ve Net Borç/FAVÖK nasıl değişti? Her açıklama tarihinden sonraki 1, 5 ve 20 günlük getiriler XU100'e ve sektöre göre nasıl oldu? İyileşen çeyrekler daha iyi fiyat tepkisi almış mı?
+
+Model: gemma3-bist-v23 (sürüm v2.3) | sıcaklık 0.0 | seed 42 | bağlam 8192
+Zaman: 2026-11-25T11:29:23+00:00 → 2026-11-25T11:32:42+00:00 (198.6 sn) | model turu: 3 | durum: DELIVERED
+
+==============================================================================
+1) YAPAY ZEKÂ (MODEL) NE YAZDI?   [bu metni model üretti]
+==============================================================================
+Cevabın kaynağı: model   (model = cevabı modelin kendisi yazdı; harness_fallback = sistemin hazır güvenli metni)
+
+TUPRS bilançosundaki değişim çeyreği dönem içi yönünde oldu, ancak yıllık orantısız bir yükseliş yok; aday etiket verilmez.
+Kanıt (araç çıktıları):
+- TUPRS 2026Q2: EBITDA_MARGIN 14.8685, yıllık değişim yok PP, yön None, çeyreklik yön IMPROVED, enflasyon muhafaza yok, TMS29_COMPARABLE true
+- TUPRS 2026Q2: NET_DEBT_EBITDA -0.7646, yıllık değişim yok ABS, yön IMPROVED, çeyreklik yön None, enflasyon muhafaza yok, TMS29_COMPARABLE true
+- Açıklanmış çeyrek 4, henüz açıklanmadığı için dışlanan 0, iyileşme yönü ALL IMPROVED
+- Açıklama tarihinden sonraki 1, 5 ve 20 gün getirisi XU100'e göre %0.0, ortalama anormal getiri -1.603, isabet 2, maliyet yok, ufuk 1
+- Açıklama tarihinden sonraki 1, 5 ve 20 gün getirisi sektöre göre %0.0, ortalama anormal getiri -0.1371, isabet 4, maliyet yok, ufuk 5
+Değerlendirme: İyileşme yönü çeyreklik yön ile aynı, ancak yıllık orantısız bir yükselen trend yok; aday etiket verilmez.
+Not: bu bir yatırım tavsiyesi değil, geçmiş verilerin özetidir.
+EYLEM: WATCH
+
+Modelin çağırdığı araçlar ve yazdığı parametreler:
+  - calculate_fundamental_change: {"as_of": "2026-09-10", "ticker": "TUPRS", "periods": null, "metrics": null, "reaction_horizons": [1, 5, 20], "improvement_metric": "EBITDA_MARGIN", "improvement_basis": "QOQ"}
+
+==============================================================================
+2) PYTHON (ARAÇLAR) NE HESAPLADI?   [bu sayıları Python üretti, model değil]
+==============================================================================
+Alan adları İngilizcedir (ör. n_trigger_weeks = tetik hafta sayısı). Uzun listeler kısaltıldı; tam hâli JSON'da.
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:29:59.474+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: PASS_WITH_WARNINGS | neden: PASS_WITH_WARNINGS: hard 0, soft 1 (MISSING_TRADING_DAYS×1). Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, TICKER_IDENTITY. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): DATA_VERSION_CONSISTENCY, FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, EVENT_COUNT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+--- calculate_fundamental_change  (modelin çağırdığı; durum OK; 2026-11-25T11:29:59.553+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10"}
+olay sayısı (n_events): 4 | ufku dolmamış dışlanan: 0
+ticker: "TUPRS"
+metric_set: "INDUSTRIAL"
+benchmark_definition:
+  type: "peer_median"
+  includes_subject_stock: true
+  price_field: "adj_close"
+  return_type: "simple"
+  peer_group: "energy_petrochem"
+  members:
+    ["PETKM", "TUPRS"]
+improvement_metric: "EBITDA_MARGIN"
+improvement_basis: "QOQ"
+n_quarters_disclosed_by_as_of: 4
+n_quarters_excluded_not_yet_disclosed: 0
+quarters:
+  -fiscal_period: "2025Q3"
+    period_end_date: "2025-09-30"
+    disclosure_date: "2025-10-31"
+    tms29_comparable: true
+    metrics:
+      -name: "REVENUE", value: 286274.193, qoq_change: null, yoy_change: null, change_unit: "PCT", qoq_direction: null, yoy_direction: null
+      -name: "EBITDA", value: 28100.577, qoq_change: null, yoy_change: null, change_unit: "PCT", qoq_direction: null, yoy_direction: null
+      -name: "NET_PROFIT", value: 15777.551, qoq_change: null, yoy_change: null, change_unit: "PCT", qoq_direction: null, yoy_direction: null
+      - "... 4 öğe daha"
+    reactions:
+      -horizon: 1, window_end_date: "2025-10-31", complete: true, stock_return_pct: 0.8163, xu100_return_pct: 1.2383, sector_return_pct: 0.6128, abnormal_vs_xu100_pct: -0.422, abnormal_vs_sector_pct: 0.2035
+      -horizon: 5, window_end_date: "2025-11-06", complete: true, stock_return_pct: 1.1224, xu100_return_pct: 2.1777, sector_return_pct: 1.2044, abnormal_vs_xu100_pct: -1.0553, abnormal_vs_sector_pct: -0.082
+      -horizon: 20, window_end_date: "2025-11-27", complete: true, stock_return_pct: -0.9184, xu100_return_pct: 0.9984, sector_return_pct: -1.1902, abnormal_vs_xu100_pct: -1.9168, abnormal_vs_sector_pct: 0.2718
+  -fiscal_period: "2025Q4"
+    period_end_date: "2025-12-31"
+    disclosure_date: "2026-02-06"
+    tms29_comparable: true
+    metrics:
+      -name: "REVENUE", value: 232012.084, qoq_change: -18.9546, yoy_change: null, change_unit: "PCT", qoq_direction: "DETERIORATED", yoy_direction: null
+      -name: "EBITDA", value: 25396.927, qoq_change: -9.6213, yoy_change: null, change_unit: "PCT", qoq_direction: "DETERIORATED", yoy_direction: null
+      -name: "NET_PROFIT", value: 7700.474, qoq_change: -51.1935, yoy_change: null, change_unit: "PCT", qoq_direction: "DETERIORATED", yoy_direction: null
+      - "... 4 öğe daha"
+    reactions:
+      -horizon: 1, window_end_date: "2026-02-06", complete: true, stock_return_pct: -1.5453, xu100_return_pct: -0.4938, sector_return_pct: -1.1648, abnormal_vs_xu100_pct: -1.0515, abnormal_vs_sector_pct: -0.3805
+      -horizon: 5, window_end_date: "2026-02-12", complete: true, stock_return_pct: -1.4128, xu100_return_pct: 4.352, sector_return_pct: 3.1031, abnormal_vs_xu100_pct: -5.7648, abnormal_vs_sector_pct: -4.5159
+      -horizon: 20, window_end_date: "2026-03-05", complete: true, stock_return_pct: 8.9625, xu100_return_pct: -3.7545, sector_return_pct: 8.767, abnormal_vs_xu100_pct: 12.717, abnormal_vs_sector_pct: 0.1955
+  -fiscal_period: "2026Q1"
+    period_end_date: "2026-03-31"
+    disclosure_date: "2026-05-06"
+    tms29_comparable: true
+    metrics:
+      -name: "REVENUE", value: 258253.85, qoq_change: 11.3105, yoy_change: null, change_unit: "PCT", qoq_direction: "IMPROVED", yoy_direction: null
+      -name: "EBITDA", value: 18732.713, qoq_change: -26.2402, yoy_change: null, change_unit: "PCT", qoq_direction: "DETERIORATED", yoy_direction: null
+      -name: "NET_PROFIT", value: 3709.759, qoq_change: -51.8243, yoy_change: null, change_unit: "PCT", qoq_direction: "DETERIORATED", yoy_direction: null
+      - "... 4 öğe daha"
+    reactions:
+      -horizon: 1, window_end_date: "2026-05-06", complete: true, stock_return_pct: 0.0923, xu100_return_pct: 2.9084, sector_return_pct: 0.0461, abnormal_vs_xu100_pct: -2.8161, abnormal_vs_sector_pct: 0.0462
+      -horizon: 5, window_end_date: "2026-05-12", complete: true, stock_return_pct: -5.8172, xu100_return_pct: 1.9599, sector_return_pct: 3.3518, abnormal_vs_xu100_pct: -7.7771, abnormal_vs_sector_pct: -9.169
+      -horizon: 20, window_end_date: "2026-06-08", complete: true, stock_return_pct: -11.8006, xu100_return_pct: -4.382, sector_return_pct: -12.4094, abnormal_vs_xu100_pct: -7.4186, abnormal_vs_sector_pct: 0.6088
+  - "... 1 öğe daha"
+reaction_summary:
+  -horizon: 1, group: "IMPROVED", n: 2, n_excluded_incomplete_horizon: 0, mean_abnormal_vs_xu100_pct: -1.603, median_abnormal_vs_xu100_pct: -1.603, hit_rate_vs_xu100_pct: 0.0, mean_abnormal_vs_sector_pct: -0.8931, median_abnormal_vs_sector_pct: -0.8931
+  -horizon: 1, group: "NOT_IMPROVED", n: 1, n_excluded_incomplete_horizon: 0, mean_abnormal_vs_xu100_pct: -2.8161, median_abnormal_vs_xu100_pct: -2.8161, hit_rate_vs_xu100_pct: 0.0, mean_abnormal_vs_sector_pct: 0.0462, median_abnormal_vs_sector_pct: 0.0462
+  -horizon: 1, group: "ALL", n: 4, n_excluded_incomplete_horizon: 0, mean_abnormal_vs_xu100_pct: -1.6111, median_abnormal_vs_xu100_pct: -1.603, hit_rate_vs_xu100_pct: 0.0, mean_abnormal_vs_sector_pct: -0.3841, median_abnormal_vs_sector_pct: -0.1672
+  - "... 6 öğe daha"
+  uyarı: INSUFFICIENT_HISTORY: NET_DEBT_EBITDA 2025Q3, 2025Q4, 2026Q1: 4 ardışık çeyrek yok; çeyreklik FAVÖK x4 (yıllıklandırılmış) kullanıldı
+  uyarı: SMALL_PEER_GROUP: TUPRS peer grubu 2 hisse: sektör medyanı zayıf ölçüt
+  uyarı: INSUFFICIENT_HISTORY: NET_DEBT_EBITDA değişim tabanı aynı iki uçta hesaplandı; yıllıklandırılmış (çeyreklik FAVÖK x4, iki dönemde de): 2025Q4 QOQ, 2026Q1 QOQ, 2026Q2 QOQ
+  uyarı: PRE_TMS29_NOT_COMPARABLE: 2025Q3, 2025Q4: önceki çeyrek/yıl TMS 29 öncesi (2025 öncesi) olduğundan ilgili QoQ/YoY değişim None (karşılaştırılamaz)
+  uyarı: INSUFFICIENT_HISTORY: 1/4 çeyrekte EBITDA_MARGIN QOQ değişimi hesaplanamadı (karşılaştırma dönemi yok/TMS 29 öncesi); bu çeyrekler IMPROVED/NOT_IMPROVED gruplarına girmedi, yalnız ALL'a girdi
+  uyarı: FEW_EVENTS: n_quarters=4 < MIN_EVENTS=20; istatistik zayıf, örneklem dışı ayrımı yapılamaz
+  uyarı: MULTIPLE_TESTING_RISK: 3 ufuk x 3 grup özet; çoklu karşılaştırma düzeltmesi yapılmadı
+  uyarı: ASSOCIATION_NOT_CAUSATION: bilanço iyileşmesi ile fiyat tepkisi arasındaki ilişki gözlemdir; nedensellik iddia edilmez
+  uyarı: HISTORICAL_ONLY: bilanço veri seti fundamentals_2026-11-23_v2; kaynak: YAHOO; geçmiş kanıt, gelecek garantisi değil
+  uyarı: INSUFFICIENT_HISTORY: KAP_DATE_VIA_NEWS: 2025Q3, 2025Q4, 2026Q1, 2026Q2 dönemlerinin açıklama tarihi haber/KAP kaynaklarından doğrulandı; açıklama saati bilinmiyor (tepki bazı muhafazakâr: açıklamadan önceki son kapanış)
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:30:50.342+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: PASS_WITH_WARNINGS | neden: PASS_WITH_WARNINGS: hard 0, soft 1 (MISSING_TRADING_DAYS×1). Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, DATA_VERSION_CONSISTENCY, TICKER_IDENTITY, EVENT_COUNT. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+==============================================================================
+3) HARNESS (DENETİM KATMANI) NE DEDİ?
+==============================================================================
+Politika etiketi: WATCH (kural F4_WATCH) | modelin yazdığı etiket: WATCH
+Cevaptaki sayı iddiası: 5 | araçta olmayan (halüsinasyon): 0 | kanıtsız: 0 | geçersiz araç çağrısı: 0
+NOT: 'halüsinasyon 0' yalnızca sayıların araç çıktısında VAR olduğunu gösterir; doğru alana/ufka yazıldığını denetlemez.
+Veri sürümü: ['snap_2026-11-20_v2'] | kod: de1840a6

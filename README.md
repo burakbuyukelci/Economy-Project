@@ -49,6 +49,8 @@ Teslim paketi (tek `submission.json` + ekler: kaynak kod, ince ayar dosyaları, 
 `python -m experiments.build_submission --adapter-zip "<Kaggle results.zip>" --out submission` (`submission/` git'e girmez). Canlı soru aynı `ask`/`chat` komutuyla sınıfta çalıştırılır.
 **Dürüstlük:** `docs/sample_runs/` modelsiz öğretmen betiğiyle üretilir, MODEL ÇIKTISI DEĞİLDİR; iz kayıtlarında cevabın kaynağı (`final_answer.source`) ve harness'in modelin çağrısına yaptığı her onarım yazılıdır.
 
+**İz kaydını okunaklı gösterme (sunum):** `python -m experiments.show_trace reports/traces/scenario_2_weekday.json` -> yapay zekânın cevabı (1), Python'un hesabı (2) ve harness denetimi (3) ayrı bölümlerde; `--part ai|python` ile tek bölüm. Hazır çıktılar `reports/traces/okunur/*.txt`. Kaydı değiştirmez, sayı türetmez.
+
 **Modelsiz örnek zincirler** (öğretmen betiği, gerçek araçlar, 5 örnek soru): `python -m experiments.sample_runs` → `docs/sample_runs/`.
 
 **Araçları doğrudan çağırmak:**

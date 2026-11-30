@@ -1,0 +1,176 @@
+
+==============================================================================
+SENARYO: S3_reversal   |   analiz tarihi (as_of): 2026-09-10
+==============================================================================
+SORU:
+ASELS'te 01.01.2024 – 10.09.2026 döneminde kaç kez alt Bollinger bandına dokunuldu? Bunların kaçında fiyat 5 gün içinde yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşen dokunuşlar ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen dokunuşları karşılaştır.
+
+Model: gemma3-bist-v23 (sürüm v2.3) | sıcaklık 0.0 | seed 42 | bağlam 8192
+Zaman: 2026-11-25T11:24:58+00:00 → 2026-11-25T11:29:22+00:00 (264.0 sn) | model turu: 3 | durum: DELIVERED
+
+==============================================================================
+1) YAPAY ZEKÂ (MODEL) NE YAZDI?   [bu metni model üretti]
+==============================================================================
+Cevabın kaynağı: model   (model = cevabı modelin kendisi yazdı; harness_fallback = sistemin hazır güvenli metni)
+
+ASELS hissesinde istenen olay türleri için araçla hesaplanan olay sayısı ve durumları aşağıda.
+BB_LOWER_TOUCH (single_indicator): tespit edilen olay 12, son olay tarihi 2026-06-04, ham olay günü 17, çakışan ileri pencere 5
+- en uzun ileri pencere (5): tamamlanmış olay 12, başarı 8, yanlış pozitif 4, isabet %66.6667, ortalama getiri %0.868, maliyet sonrası %0.368
+- en kısa ileri pencere (1): tamamlanmış olay 12, başarı 8, yanlış pozitif 4, isabet %52.608, ortalama getiri %0.868, maliyet sonrası %0.368
+RSI dip (single_indicator): tespit edilen olay 5, son olay tarihi 2026-05-26, ham olay günü 5, çakışan ileri pencere 1
+- en uzun ileri pencere (5): tamamlanmış olay 5, başarı 5, yanlış pozitif 0, isabet %100.0, ortalama getiri %3.2824, maliyet sonrası %2.7824
+- en kısa ileri pencere (1): tamamlanmış olay 5, başarı 5, yanlış pozitif 0, isabet %100.0, ortalama getiri %3.2824, maliyet sonrası %2.7824
+Değerlendirme: Olay sayısı alt sınırın altında; sonuçlar belirsiz, daha fazla inceleme gerekir (INVESTIGATE).
+Backtest'te uygun evren yok; sonuçlar belirsiz.
+OOS doğrulaması yapılmadı.
+Bu çıktı yatırım tavsiyesi değildir; yalnızca araç çıktılarına dayalı tarihsel bir değerlendirmedir.
+EYLEM: INVESTIGATE
+
+Modelin çağırdığı araçlar ve yazdığı parametreler:
+  - detect_reversal_events: {"as_of": "2026-09-10", "ticker": "ASELS", "event_family": "BB_LOWER_TOUCH", "touch_mode": "close", "condition_sets": [{"label": "RSI dip", "rsi_state": "LOCAL_LOW", "supertrend_state": "BEARISH", "ichimoku_state": null, "volume_regime": null, "kama_slope": null}], "forward_horizons": [1, 3, 5, "... 1 öğe daha"], "indicator_config": {"sma_windows": [20, 50, 200], "ema_windows": [12, 26], "rsi_period": 14, "macd_fast": 12, "macd_slow": 26, "macd_signal": 9, "bollinger_window": 20, "bollinger_std": 2.0, "atr_period": 14, "kama_er_window": 10, "kama_fast": 2, "kama_slow": 30, "supertrend_atr_period": 10, "supertrend_multiplier": 3.0, "ichimoku_tenkan": 9, "ichimoku_kijun": 26, "ichimoku_senkou_b": 52, "volume_zscore_window": 20}, "analysis_start": "2024-01-01", "split_date": "2026-01-01", "n_tests_declared": 3}
+
+==============================================================================
+2) PYTHON (ARAÇLAR) NE HESAPLADI?   [bu sayıları Python üretti, model değil]
+==============================================================================
+Alan adları İngilizcedir (ör. n_trigger_weeks = tetik hafta sayısı). Uzun listeler kısaltıldı; tam hâli JSON'da.
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:25:38.676+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: PASS_WITH_WARNINGS | neden: PASS_WITH_WARNINGS: hard 0, soft 1 (MISSING_TRADING_DAYS×1). Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, TICKER_IDENTITY. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): DATA_VERSION_CONSISTENCY, FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, EVENT_COUNT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+--- detect_reversal_events  (modelin çağırdığı; durum OK; 2026-11-25T11:25:38.720+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "analysis_start": "2024-01-01", "split_date": "2026-01-01"}
+olay sayısı (n_events): 12 | ufku dolmamış dışlanan: 0
+ticker: "ASELS"
+event_family: "BB_LOWER_TOUCH"
+touch_mode: "close"
+expected_direction: "UP"
+analysis_start: "2024-01-01"
+analysis_end: "2026-09-10"
+split_date: "2026-01-01"
+cost_model:
+  transaction_cost_bps_per_side: 20.0, slippage_bps_per_side: 5.0, round_trip_cost_pct: 0.5
+groups:
+  -label: "single_indicator"
+    conditions: null
+    n_events_detected: 12
+    per_horizon:
+      -horizon: 1
+        full:
+          n_events_complete: 12, n_excluded_incomplete_horizon: 0, n_success: 8, n_false_positive: 4, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 0.868, median_return_pct: 1.0194, cost_adjusted_mean_return_pct: 0.368, mean_reversal_strength_pct: 1.8971, median_reversal_strength_pct: 1.0194
+        in_sample:
+          n_events_complete: 9, n_excluded_incomplete_horizon: 0, n_success: 5, n_false_positive: 4, hit_rate_pct: 55.5556, false_positive_rate_pct: 44.4444, mean_return_pct: 0.0762, median_return_pct: 1.0526, cost_adjusted_mean_return_pct: -0.4238, mean_reversal_strength_pct: 1.4484, median_reversal_strength_pct: 1.0526
+        out_of_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 3, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 3.2435, median_return_pct: 0.9862, cost_adjusted_mean_return_pct: 2.7435, mean_reversal_strength_pct: 3.2435, median_reversal_strength_pct: 0.9862
+        baseline:
+          n_obs: 671, mean_return_pct: 0.3558, median_return_pct: 0.1683, hit_rate_pct: 52.608
+        mean_diff_vs_baseline_pct: 0.5122
+        median_diff_vs_baseline_pct: 0.8511
+        oos_degradation_flag: false
+      -horizon: 3
+        full:
+          n_events_complete: 12, n_excluded_incomplete_horizon: 0, n_success: 8, n_false_positive: 4, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 1.9797, median_return_pct: 0.8195, cost_adjusted_mean_return_pct: 1.4797, mean_reversal_strength_pct: 4.4971, median_reversal_strength_pct: 5.2393
+        in_sample:
+          n_events_complete: 9, n_excluded_incomplete_horizon: 0, n_success: 6, n_false_positive: 3, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 2.6244, median_return_pct: 4.1228, cost_adjusted_mean_return_pct: 2.1244, mean_reversal_strength_pct: 4.0676, median_reversal_strength_pct: 4.9522
+        out_of_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 2, n_false_positive: 1, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 0.0454, median_return_pct: 0.6618, cost_adjusted_mean_return_pct: -0.4546, mean_reversal_strength_pct: 5.7856, median_reversal_strength_pct: 7.2321
+        baseline:
+          n_obs: 669, mean_return_pct: 1.0653, median_return_pct: 0.8828, hit_rate_pct: 58.296
+        mean_diff_vs_baseline_pct: 0.9144
+        median_diff_vs_baseline_pct: -0.0633
+        oos_degradation_flag: false
+      -horizon: 5
+        full:
+          n_events_complete: 12, n_excluded_incomplete_horizon: 0, n_success: 8, n_false_positive: 4, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 2.9608, median_return_pct: 3.1341, cost_adjusted_mean_return_pct: 2.4608, mean_reversal_strength_pct: 5.7461, median_reversal_strength_pct: 5.4006
+        in_sample:
+          n_events_complete: 9, n_excluded_incomplete_horizon: 0, n_success: 6, n_false_positive: 3, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 3.094, median_return_pct: 2.5195, cost_adjusted_mean_return_pct: 2.594, mean_reversal_strength_pct: 5.4338, median_reversal_strength_pct: 4.9522
+        out_of_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 2, n_false_positive: 1, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 2.5614, median_return_pct: 4.2788, cost_adjusted_mean_return_pct: 2.0614, mean_reversal_strength_pct: 6.6828, median_reversal_strength_pct: 7.2321
+        baseline:
+          n_obs: 667, mean_return_pct: 1.7803, median_return_pct: 1.3047, hit_rate_pct: 59.2204
+        mean_diff_vs_baseline_pct: 1.1805
+        median_diff_vs_baseline_pct: 1.8294
+        oos_degradation_flag: false
+      - "... 1 öğe daha"
+    regime_breakdown:
+      -regime: "XU100_UP", horizon: 10, n_events: 4, hit_rate_pct: 50.0, mean_return_pct: 2.0774
+      -regime: "XU100_DOWN", horizon: 10, n_events: 8, hit_rate_pct: 50.0, mean_return_pct: 3.157
+      -regime: "HIGH_VOLATILITY", horizon: 10, n_events: 2, hit_rate_pct: 50.0, mean_return_pct: 5.5108
+      - "... 1 öğe daha"
+    events: "(kısaltıldı: 12 öğe, tam hâli JSON'da)"
+    events_truncated: false
+    n_raw_event_days: 17
+    n_overlapping_forward_windows: 5
+  -label: "RSI dip"
+    conditions:
+      label: "RSI dip", rsi_state: "LOCAL_LOW", supertrend_state: "BEARISH", ichimoku_state: null, volume_regime: null, kama_slope: null
+    n_events_detected: 5
+    per_horizon:
+      -horizon: 1
+        full:
+          n_events_complete: 5, n_excluded_incomplete_horizon: 0, n_success: 5, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 3.2824, median_return_pct: 1.2445, cost_adjusted_mean_return_pct: 2.7824, mean_reversal_strength_pct: 3.2824, median_reversal_strength_pct: 1.2445
+        in_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 3, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 2.2961, median_return_pct: 1.2445, cost_adjusted_mean_return_pct: 1.7961, mean_reversal_strength_pct: 2.2961, median_reversal_strength_pct: 1.2445
+        out_of_sample:
+          n_events_complete: 2, n_excluded_incomplete_horizon: 0, n_success: 2, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 4.7618, median_return_pct: 4.7618, cost_adjusted_mean_return_pct: 4.2618, mean_reversal_strength_pct: 4.7618, median_reversal_strength_pct: 4.7618
+        baseline:
+          n_obs: 671, mean_return_pct: 0.3558, median_return_pct: 0.1683, hit_rate_pct: 52.608
+        mean_diff_vs_baseline_pct: 2.9266
+        median_diff_vs_baseline_pct: 1.0762
+        oos_degradation_flag: false
+      -horizon: 3
+        full:
+          n_events_complete: 5, n_excluded_incomplete_horizon: 0, n_success: 4, n_false_positive: 1, hit_rate_pct: 80.0, false_positive_rate_pct: 20.0, mean_return_pct: 2.0673, median_return_pct: 0.8547, cost_adjusted_mean_return_pct: 1.5673, mean_reversal_strength_pct: 5.7558, median_reversal_strength_pct: 6.8444
+        in_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 2, n_false_positive: 1, hit_rate_pct: 66.6667, false_positive_rate_pct: 33.3333, mean_return_pct: 2.9399, median_return_pct: 4.9522, cost_adjusted_mean_return_pct: 2.4399, mean_reversal_strength_pct: 4.3365, median_reversal_strength_pct: 4.9522
+        out_of_sample:
+          n_events_complete: 2, n_excluded_incomplete_horizon: 0, n_success: 2, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 0.7583, median_return_pct: 0.7583, cost_adjusted_mean_return_pct: 0.2583, mean_reversal_strength_pct: 7.8847, median_reversal_strength_pct: 7.8847
+        baseline:
+          n_obs: 669, mean_return_pct: 1.0653, median_return_pct: 0.8828, hit_rate_pct: 58.296
+        mean_diff_vs_baseline_pct: 1.002
+        median_diff_vs_baseline_pct: -0.0281
+        oos_degradation_flag: false
+      -horizon: 5
+        full:
+          n_events_complete: 5, n_excluded_incomplete_horizon: 0, n_success: 4, n_false_positive: 1, hit_rate_pct: 80.0, false_positive_rate_pct: 20.0, mean_return_pct: 4.4414, median_return_pct: 3.7486, cost_adjusted_mean_return_pct: 3.9414, mean_reversal_strength_pct: 7.4118, median_reversal_strength_pct: 7.2321
+        in_sample:
+          n_events_complete: 3, n_excluded_incomplete_horizon: 0, n_success: 3, n_false_positive: 0, hit_rate_pct: 100.0, false_positive_rate_pct: 0.0, mean_return_pct: 6.2672, median_return_pct: 3.7486, cost_adjusted_mean_return_pct: 5.7672, mean_reversal_strength_pct: 7.0964, median_reversal_strength_pct: 4.9522
+        out_of_sample:
+          n_events_complete: 2, n_excluded_incomplete_horizon: 0, n_success: 1, n_false_positive: 1, hit_rate_pct: 50.0, false_positive_rate_pct: 50.0, mean_return_pct: 1.7026, median_return_pct: 1.7026, cost_adjusted_mean_return_pct: 1.2026, mean_reversal_strength_pct: 7.8847, median_reversal_strength_pct: 7.8847
+        baseline:
+          n_obs: 667, mean_return_pct: 1.7803, median_return_pct: 1.3047, hit_rate_pct: 59.2204
+        mean_diff_vs_baseline_pct: 2.6611
+        median_diff_vs_baseline_pct: 2.4439
+        oos_degradation_flag: false
+      - "... 1 öğe daha"
+    regime_breakdown:
+      -regime: "XU100_UP", horizon: 10, n_events: 2, hit_rate_pct: 50.0, mean_return_pct: -0.2516
+      -regime: "XU100_DOWN", horizon: 10, n_events: 3, hit_rate_pct: 33.3333, mean_return_pct: 1.5502
+      -regime: "HIGH_VOLATILITY", horizon: 10, n_events: 1, hit_rate_pct: 0.0, mean_return_pct: -2.3669
+      - "... 1 öğe daha"
+    events: "(kısaltıldı: 5 öğe, tam hâli JSON'da)"
+    events_truncated: false
+    n_raw_event_days: 5
+    n_overlapping_forward_windows: 1
+multiple_testing:
+  n_tests_declared: 3, alpha: 0.05, adjusted_alpha: 0.016666666666666666, method: "bonferroni", note: "Çok sayıda kombinasyon denendiğinde tesadüfi örüntü bulma riski artar."
+  uyarı: FEW_EVENTS: single_indicator: n_events_detected=12 < MIN_EVENTS=20
+  uyarı: FEW_EVENTS: RSI dip: n_events_detected=5 < MIN_EVENTS=20
+  uyarı: OOS_TOO_SMALL: single_indicator: OOS tamamlanmış olay sayısı MIN_OOS_EVENTS altında (h=1: n=3; h=3: n=3; h=5: n=3; h=10: n=3)
+  uyarı: OOS_TOO_SMALL: RSI dip: OOS tamamlanmış olay sayısı MIN_OOS_EVENTS altında (h=1: n=2; h=3: n=2; h=5: n=2; h=10: n=2)
+  uyarı: MULTIPLE_TESTING_RISK: n_tests_declared=3; 1 birleşik koşul aynı olay kümesinde ek karşılaştırmadır (çağıran sayıyı beyan eder; Bonferroni alpha/n). Bu araç p-değeri üretmez
+  uyarı: COST_ASSUMPTIONS: tur maliyeti 0.5 pp = 2 x (20.0 + 5.0 bps); kayma varsayımdır. Olay kapanıştan ölçülür (işlem varsayımı değil)
+  uyarı: HISTORICAL_ONLY: Geçmiş kanıt; gelecek getiri garantisi değildir. Koşulsuz grupta 17 ham olay gününden 12 olay (ardışık serinin ilk günü); 5 olayın ileri penceresi bir sonraki olayla çakışıyor, bu yüzden olaylar tam bağımsız değil
+  uyarı: ASSOCIATION_NOT_CAUSATION: Olay sonrası getiri ilişki gözlemidir; nedensellik iddiası değildir
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:26:56.831+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: INVESTIGATE | neden: INVESTIGATE: hard 0, soft 2 (FEW_EVENTS×1, MISSING_TRADING_DAYS×1). Kapıyı belirleyen: FEW_EVENTS×1. Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, DATA_VERSION_CONSISTENCY, TICKER_IDENTITY, EVENT_COUNT. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+==============================================================================
+3) HARNESS (DENETİM KATMANI) NE DEDİ?
+==============================================================================
+Politika etiketi: INVESTIGATE (kural T1_FEW_EVENTS) | modelin yazdığı etiket: INVESTIGATE
+Cevaptaki sayı iddiası: 19 | araçta olmayan (halüsinasyon): 0 | kanıtsız: 0 | geçersiz araç çağrısı: 0
+NOT: 'halüsinasyon 0' yalnızca sayıların araç çıktısında VAR olduğunu gösterir; doğru alana/ufka yazıldığını denetlemez.
+Veri sürümü: ['snap_2026-11-20_v2'] | kod: de1840a6

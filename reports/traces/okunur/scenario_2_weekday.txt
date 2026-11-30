@@ -1,0 +1,123 @@
+
+==============================================================================
+SENARYO: S2_weekday   |   analiz tarihi (as_of): 2026-09-10
+==============================================================================
+SORU:
+THYAO'da 01.01.2024 – 31.12.2025 döneminde 'Pazartesi–Salı–Çarşamba düşüş, ardından Perşembe–Cuma yükseliş' örüntüsü var mı? Bu örüntü 01.01.2026 – 10.09.2026 döneminde de devam ediyor mu?
+
+Model: gemma3-bist-v23 (sürüm v2.3) | sıcaklık 0.0 | seed 42 | bağlam 8192
+Zaman: 2026-11-25T11:22:11+00:00 → 2026-11-25T11:24:56+00:00 (165.3 sn) | model turu: 3 | durum: DELIVERED
+
+==============================================================================
+1) YAPAY ZEKÂ (MODEL) NE YAZDI?   [bu metni model üretti]
+==============================================================================
+Cevabın kaynağı: model   (model = cevabı modelin kendisi yazdı; harness_fallback = sistemin hazır güvenli metni)
+
+THYAO hissesinde istenen haftalık örüntü dönem içi ve dönem dışı ayrılarak test edildi.
+Kanıt (araç çıktıları):
+- MON-DOWN,TUE-DOWN,WED-DOWN | THU-UP,FRI-UP: MON-DOWN,TUE-DOWN,WED-DOWN 18 hafta, tamamlanmış 85 hafta, tetik hafta 18, gerçekleşme 5, sonuç %0.8017, ortalama fark 0.5821, ham p 0.120488, düzeltilmiş p 0.120488
+- MON-DOWN,TUE-DOWN,WED-DOWN | THU-UP,FRI-UP: MON-DOWN,TUE-DOWN,WED-DOWN, OUT-OF-SAMPLE: 3 hafta tetik, tamamlanmış 26 hafta, gerçekleşme 0, sonuç %0.1303, ortalama fark -0.5475, ham p 0.656434, düzeltilmiş p 0.656434
+- MON-DOWN,TUE-DOWN,WED-DOWN | THU-UP,FRI-UP: PATTERN_UNSTABLE: IS_NOT_SIGNIFICANT: IS p_value_adjusted=0.120488 >= alpha=0.05
+Değerlendirme: Örüntü istatistiksel olarak anlamlı değil ya da örneklem dışında devam etmiyor; sinyal reddedilir (REJECT_SIGNAL).
+Çoklu test düzeltmesi bonferroni (yok değil), bildirilen test sayısı 1.
+Not: bu bir yatırım tavsiyesi değil, geçmiş verilerin özetidir.
+EYLEM: REJECT_SIGNAL
+
+Modelin çağırdığı araçlar ve yazdığı parametreler:
+  - test_weekday_pattern: {"as_of": "2026-09-10", "ticker": "THYAO", "pattern": [{"weekday": "MON", "direction": "DOWN", "role": "TRIGGER"}, {"weekday": "TUE", "direction": "DOWN", "role": "TRIGGER"}, {"weekday": "WED", "direction": "DOWN", "role": "TRIGGER"}, "... 2 öğe daha"], "in_sample_start": "2024-01-01", "in_sample_end": "2025-12-31", "out_of_sample_start": "2026-01-01", "out_of_sample_end": "2026-09-10", "conditioning": "NONE", "n_tests_declared": 1, "alpha": 0.05}
+
+==============================================================================
+2) PYTHON (ARAÇLAR) NE HESAPLADI?   [bu sayıları Python üretti, model değil]
+==============================================================================
+Alan adları İngilizcedir (ör. n_trigger_weeks = tetik hafta sayısı). Uzun listeler kısaltıldı; tam hâli JSON'da.
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:23:02.541+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: PASS_WITH_WARNINGS | neden: PASS_WITH_WARNINGS: hard 0, soft 1 (MISSING_TRADING_DAYS×1). Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, TICKER_IDENTITY. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): DATA_VERSION_CONSISTENCY, FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, EVENT_COUNT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+--- test_weekday_pattern  (modelin çağırdığı; durum OK; 2026-11-25T11:23:02.583+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "out_of_sample_start": "2026-01-01"}
+olay sayısı (n_events): 5 | ufku dolmamış dışlanan: 1
+ticker: "THYAO"
+pattern_label: "MON-DOWN,TUE-DOWN,WED-DOWN | THU-UP,FRI-UP"
+conditioning: "NONE"
+cost_model:
+  transaction_cost_bps_per_side: 20.0, slippage_bps_per_side: 5.0, round_trip_cost_pct: 0.5
+in_sample:
+  window:
+    start: "2024-01-01", end: "2025-12-31"
+  n_weeks_total: 105
+  n_excluded_holiday_weeks: 20
+  n_excluded_incomplete_horizon: 0
+  n_weeks_complete: 85
+  n_trigger_weeks: 18
+  n_occurrences: 5
+  n_false_positive: 13
+  occurrence_rate_pct: 5.8824
+  hit_rate_pct: 27.7778
+  expected_occurrences_if_independent: 4.4691
+  per_day:
+    -weekday: "MON", expected_direction: "DOWN", role: "TRIGGER", n_obs: 85, mean_return_pct: 0.0169, median_return_pct: -0.3356, direction_match_rate_pct: 52.9412, unconditional_mean_return_pct: 0.055, unconditional_median_return_pct: 0.0
+    -weekday: "TUE", expected_direction: "DOWN", role: "TRIGGER", n_obs: 85, mean_return_pct: -0.1124, median_return_pct: -0.3724, direction_match_rate_pct: 58.8235, unconditional_mean_return_pct: 0.055, unconditional_median_return_pct: 0.0
+    -weekday: "WED", expected_direction: "DOWN", role: "TRIGGER", n_obs: 85, mean_return_pct: -0.2418, median_return_pct: -0.2309, direction_match_rate_pct: 54.1176, unconditional_mean_return_pct: 0.055, unconditional_median_return_pct: 0.0
+    - "... 2 öğe daha"
+  outcome_mean_return_pct: 1.3017
+  outcome_median_return_pct: 0.706
+  unconditional_outcome_mean_return_pct: 0.7196
+  unconditional_outcome_median_return_pct: 0.5222
+  outcome_mean_diff_vs_unconditional_pct: 0.5821
+  cost_adjusted_outcome_mean_return_pct: 0.8017
+  t_stat: 1.171
+  p_value_raw: 0.120488
+  p_value_adjusted: 0.120488
+out_of_sample:
+  window:
+    start: "2026-01-01", end: "2026-09-10"
+  n_weeks_total: 36
+  n_excluded_holiday_weeks: 9
+  n_excluded_incomplete_horizon: 1
+  n_weeks_complete: 26
+  n_trigger_weeks: 3
+  n_occurrences: 0
+  n_false_positive: 3
+  occurrence_rate_pct: 0.0
+  hit_rate_pct: 0.0
+  expected_occurrences_if_independent: 1.0873
+  per_day:
+    -weekday: "MON", expected_direction: "DOWN", role: "TRIGGER", n_obs: 26, mean_return_pct: 0.0664, median_return_pct: -0.0831, direction_match_rate_pct: 50.0, unconditional_mean_return_pct: 0.0842, unconditional_median_return_pct: -0.1173
+    -weekday: "TUE", expected_direction: "DOWN", role: "TRIGGER", n_obs: 26, mean_return_pct: 0.2384, median_return_pct: -0.1672, direction_match_rate_pct: 53.8462, unconditional_mean_return_pct: 0.0842, unconditional_median_return_pct: -0.1173
+    -weekday: "WED", expected_direction: "DOWN", role: "TRIGGER", n_obs: 26, mean_return_pct: -0.1827, median_return_pct: -0.2491, direction_match_rate_pct: 53.8462, unconditional_mean_return_pct: 0.0842, unconditional_median_return_pct: -0.1173
+    - "... 2 öğe daha"
+  outcome_mean_return_pct: 0.1303
+  outcome_median_return_pct: 0.1629
+  unconditional_outcome_mean_return_pct: 0.6778
+  unconditional_outcome_median_return_pct: 0.441
+  outcome_mean_diff_vs_unconditional_pct: -0.5475
+  cost_adjusted_outcome_mean_return_pct: -0.3697
+  t_stat: -0.4393
+  p_value_raw: 0.656434
+  p_value_adjusted: 0.656434
+stability_verdict: "UNSTABLE"
+verdict_codes:
+  ["IS_NOT_SIGNIFICANT"]
+verdict_reason: "IS_NOT_SIGNIFICANT: IS p_value_adjusted=0.120488 >= alpha=0.05"
+multiple_testing:
+  n_tests_declared: 1, alpha: 0.05, adjusted_alpha: 0.05, method: "bonferroni", note: "Çok sayıda kombinasyon denendiğinde tesadüfi örüntü bulma riski artar."
+  uyarı: HOLIDAY_WEEKS_EXCLUDED: örneklem içi 20, dışı 9 hafta dışlandı (tatil, veri boşluğu veya pencere sınırını aşan hafta; 5 tanesi takvimde olup hissede veri yok)
+  uyarı: INCOMPLETE_HORIZON_EXCLUDED: 1 hafta as_of=2026-09-10 itibarıyla tamamlanmadı (son örüntü günü as_of sonrası) ve dışlandı
+  uyarı: UNSTABLE_PATTERN: IS_NOT_SIGNIFICANT: IS p_value_adjusted=0.120488 >= alpha=0.05
+  uyarı: MULTIPLE_TESTING_RISK: n_tests_declared=1; aynı veride başka örüntü/koşul denendiyse bu sayı artırılmalı (Bonferroni: p_düzeltilmiş = min(1, p x n_tests_declared)); beş günlük örüntü TEK birleşik testtir
+  uyarı: COST_ASSUMPTIONS: tur maliyeti 0.5 pp = 2 x (20.0 + 5.0 bps); kayma kaynaklı bir ölçüm değil, varsayımdır
+  uyarı: HISTORICAL_ONLY: Geçmiş kanıt; gelecek getiri garantisi değildir. İlişki gözlemidir, nedensellik iddiası değildir.
+
+--- check_data_quality  (harness'in çalıştırdığı; durum OK; 2026-11-25T11:23:26.769+00:00) ---
+tarih aralığı: {"as_of": "2026-09-10", "start": "2024-01-01", "end": "2026-09-10"}
+kapı sonucu: INVESTIGATE | neden: INVESTIGATE: hard 0, soft 2 (FEW_EVENTS×1, MISSING_TRADING_DAYS×1). Kapıyı belirleyen: FEW_EVENTS×1. Çalışan kontroller: PRICE_JUMPS, MISSING_DAYS, STALENESS, AS_OF_CONSISTENCY, DATA_VERSION_CONSISTENCY, TICKER_IDENTITY, EVENT_COUNT. Çalışmayan kontroller (veri/şema yok, 'geçti' sayılmaz): FUNDAMENTAL_DISCLOSURE_ALIGNMENT, SIGNAL_SHIFT, PEER_GROUP_SIZE, MACRO_COVERAGE, NEWS_COVERAGE, TRANSCRIPT_QUALITY.
+
+==============================================================================
+3) HARNESS (DENETİM KATMANI) NE DEDİ?
+==============================================================================
+Politika etiketi: REJECT_SIGNAL (kural W3_UNSTABLE) | modelin yazdığı etiket: REJECT_SIGNAL
+Cevaptaki sayı iddiası: 15 | araçta olmayan (halüsinasyon): 0 | kanıtsız: 0 | geçersiz araç çağrısı: 0
+NOT: 'halüsinasyon 0' yalnızca sayıların araç çıktısında VAR olduğunu gösterir; doğru alana/ufka yazıldığını denetlemez.
+Veri sürümü: ['snap_2026-11-20_v2'] | kod: de1840a6
