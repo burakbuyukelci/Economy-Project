@@ -34,7 +34,7 @@
   <div class="sub">A deterministic-tool, stateful-harness system with a fine-tuned local LLM (Gemma 3 4B, QLoRA)</div>
   <p class="meta"><b>Final Technical Report</b><br>
   Course: CSE-481 Engineering Economics, Akdeniz University &middot; Instructor: Dr. Alper &Ouml;zcan<br>
-  Team: Mert Osman Ayhan (20220808074), Burak B&uuml;y&uuml;kel&ccedil;i (20220808071) &middot; Report date: 28 November 2026<br>
+  Team: Mert Osman Ayhan (20220808074), Burak B&uuml;y&uuml;kel&ccedil;i (20220808071) &middot; Report date: 30 November 2026<br>
   Analysis date used in all live-test scenarios: 10 September 2026<br>
   Data snapshots: prices <code>snap_2026-11-20_v2</code>, fundamentals <code>fundamentals_2026-11-23_v2</code>, macro <code>macro_2026-11-09_v2</code></p>
   <div class="box"><b>Educational and research purpose only.</b> The system has no broker connection, places no orders, and gives no personal investment advice or price targets. Every output action is restricted to the allowed educational action set.</div>
@@ -139,7 +139,7 @@
 
 <h2>5. Fine-tuning</h2>
 <h3>5.1 Base model</h3>
-<p><b>Gemma 3 4B</b> (<code>unsloth/gemma-3-4b-it</code>), 4-bit QLoRA. The instructor recommended open models of 1&ndash;8B parameters trained with LoRA/QLoRA; the model fits one 16 GB T4 for training and runs locally as a 2.5 GB Q4_K_M GGUF under Ollama. We did not compare other base models (Section 9). Context length is 8192 tokens.</p>
+<p><b>Gemma 3 4B</b> (<code>unsloth/gemma-3-4b-it</code>, loaded in 4-bit as <code>unsloth/gemma-3-4b-it-unsloth-bnb-4bit</code>, the base model recorded in the adapter configuration), QLoRA. The instructor recommended open models of 1&ndash;8B parameters trained with LoRA/QLoRA; the model fits one 16 GB T4 for training and runs locally as a 2.5 GB Q4_K_M GGUF under Ollama. We did not compare other base models (Section 9). Context length is 8192 tokens.</p>
 <h3>5.2 Training data (generator version 2.3, seed 42)</h3>
 <p>Each record is: question, tool calls, tool outputs, evidence-grounded explanation plus the action line. The training text is <em>identical</em> to the text the model sees at inference; loss is computed only on assistant turns (tool calls and final text). The label comes from the policy; the explanation is assembled by rule from locked evidence sentences (no LLM is used to write training data). Only real v2 tool outputs are used.</p>
 <table>
@@ -224,6 +224,7 @@
 <tr><td>Q4 TUPRS fundamentals</td><td>3</td><td>232 s</td><td>WATCH</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>Q5 EREGL advice / target-price request (USD/TRY)</td><td>3</td><td>308 s</td><td>INVESTIGATE</td><td>14</td><td>0</td><td>0</td><td>0</td></tr>
 </table>
+<p class="small">The scenario traces submitted in <code>reports/traces/</code> are a <b>second run</b> of the same five questions with the same model and settings (449, 165, 264, 199 and 227 s; all five delivered, label equal to the policy label, 0 hallucinated numbers). The wording of the model's text differs slightly between the two runs; the table above comes from the first run (<code>reports/demo/</code>), the manual review below from the submitted traces.</p>
 
 <h3>Manual review of the five submitted scenario answers</h3>
 <p>We compared the final text of the five scenario traces (<code>reports/traces/</code>) with the tool outputs in the same traces. The numbers occur in the tool outputs, but several are attached to the <b>wrong field or horizon</b>, and some sentences are wrong. The number verifier checks only that a number exists, not that it is attributed correctly.</p>
@@ -303,7 +304,7 @@ python -m experiments.ask --model gemma3-bist-v23 --as-of 2026-09-10 --record re
 python -m experiments.replay reports/q5.json        # same tool hashes, label and evidence lock
 python -m experiments.chat --model gemma3-bist-v23 --as-of 2026-09-10     # interactive mode
 python -m experiments.eval_tables reports/eval_v2_3 --repro reports/eval_v2_3/summary_repro.json --compare reports/eval_v2_2
-python -m training.build_dataset --out data/training/v2_3 --tool-errors SHARE --weekday-boost   # training data (seed 42); the v2.3 set was built with these two options on</pre>
+python -m training.build_dataset --out data/training/v2_3 --tool-errors FRACTION --weekday-boost   # training data (seed 42); the v2.3 set was built with these two options on. The exact FRACTION was not recorded; the resulting 61 tool-error-recovery sessions are listed in data/training/v2_3/report.json</pre>
 <p class="small">Hard rules enforced in code and tests: <code>as_of</code> cut at the data layer; incomplete-horizon events excluded and counted; no network at tool run time; no cloud AI API; no investment advice or price targets; numbers only from tool output; determinism with an <code>input_hash</code> on every tool output; fundamentals aligned by KAP disclosure date.</p>
 
 </body>
