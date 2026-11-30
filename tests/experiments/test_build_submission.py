@@ -30,3 +30,13 @@ def test_model_info_adapter_hash_is_a_sha256():
     import json
     info = json.loads((bs.ROOT / "training" / "model_info.json").read_text(encoding="utf-8"))
     assert len(info["adapter"]["sha256"]) == 64 and len(info["local_runtime_artifact"]["sha256"]) == 64
+
+
+def test_package_contains_only_what_the_instructor_asked_for():
+    keep = ["tools/run_backtest.py", "harness/session.py", "schemas/params.py", "config/universe.csv", "experiments/ask.py", "training/colab/train_qlora.py",
+            "data/snapshots/LATEST", "requirements.txt", "docs/data_dictionary.md", "reports/01_sektor_catch_up.md", "reports/06_backtest_ozeti.md",
+            "reports/demo/q2.json", "reports/eval_v2_3/summary.json"]
+    drop = ["CLAUDE.md", "PROMPTLAR.md", "README.md", "tests/harness/test_session.py", "docs/hoca_qa.md", "docs/sunum_ve_canli_test.md", "docs/harness_design.md",
+            "reports/chat/001.json", "reports/traces/scenario_2_weekday.json", "training/ollama/gemma3-bist-v23-q4_k_m.gguf", ".env.example", "pytest.ini"]
+    assert all(bs.included(p) for p in keep), [p for p in keep if not bs.included(p)]
+    assert not any(bs.included(p) for p in drop), [p for p in drop if bs.included(p)]
