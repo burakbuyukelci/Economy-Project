@@ -102,9 +102,13 @@ def build_knowledge_base(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+# Teslim paketine girmeyen çalışma dosyaları (kodlama asistanının proje talimatı); projenin çalışması için gerekli değildir.
+EXCLUDE_FROM_PACKAGE = {"CLAUDE.md", "PROMPTLAR.md"}
+
+
 def _tracked_files(root: Path) -> list[str]:
     out = subprocess.run(["git", "ls-files"], capture_output=True, text=True, cwd=root, check=True)
-    return [p for p in out.stdout.splitlines() if p and (root / p).is_file()]
+    return [p for p in out.stdout.splitlines() if p and p not in EXCLUDE_FROM_PACKAGE and (root / p).is_file()]
 
 
 def _git(root: Path, *args: str) -> str | None:
